@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-base text-text-primary font-sans;
+  }
+
+  /* Focus-visible: clear ring on all interactive elements */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-heat-hot/60 ring-offset-2 ring-offset-base rounded;
+  }
+
+  /* Selection color matches brand */
+  ::selection {
+    background-color: rgba(199, 69, 46, 0.3);
+    color: #F5F0EC;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Subtle thin scrollbar for filter bars */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #332E2A transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #332E2A;
+    border-radius: 4px;
+  }
+
+  /* Shimmer background for skeleton loading */
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      #1F1B19 0%,
+      #282320 50%,
+      #1F1B19 100%
+    );
+    background-size: 200% 100%;
+  }
+}
